@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Therasoft — Gestão para Psicólogos</title>
+
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  PROJECT SNAPSHOT — Therasoft Landing Page                   ║
+║  Versão: v15 — Animação de transmissão refinada              ║
+║  Data: Abril 2026                                            ║
+╠══════════════════════════════════════════════════════════════╣
+║  MUDANÇAS DESTA VERSÃO (seção Sigilo de Ponta a Ponta):      ║
+║                                                              ║
+║  SEMÂNTICA DE CORES (narrativa visual):                      ║
+║  · Dispositivo: #2B7FFF → #1A4FCC (azul, gradiente 145deg)  ║
+║  · Cadeado: #A835F0 (roxo-magenta, ponto de transformação)   ║
+║  · Servidor: #D446F7 → #8B1FCC (rosa, gradiente 145deg)      ║
+║  · LEDs linha esquerda: azul | linha direita: rosa           ║
+║  · Texto plain: azul | Texto cipher: rosa                    ║
+║                                                              ║
+║  ÍCONES:                                                     ║
+║  · Todos os três: border-radius 50% (círculos)               ║
+║  · Borda clara rgba(255,255,255,0.22) em device e servidor   ║
+║  · Halo externo: box-shadow 0 0 0 8px cor/0.08               ║
+║  · SVGs device e servidor: stroke #ffffff                    ║
+║                                                              ║
+║  LED STRIP:                                                  ║
+║  · Altura dinâmica via offsetHeight do ícone device em RT    ║
+║  · ROWS = floor(iconH / SLOT) + 1                            ║
+║  · DOT=3px GAP=3px SLOT=6px LAG=10 SPREAD=2 PEAK=0.85       ║
+║  · setColor(rose) — toggle classe .led-dot--rose             ║
+║                                                              ║
+║  TRACKING DO RASTRO (bug fix):                               ║
+║  · rAF contínuo em typeAndCenter, stayAlive, dissolveRight   ║
+║  · lê getBoundingClientRect() a cada frame                   ║
+║  · stayAlive(elId, lineCtrl, cb) — lineCtrl como 2º arg      ║
+║                                                              ║
+╠══════════════════════════════════════════════════════════════╣
+║  APROVADO EM VERSÕES ANTERIORES:                             ║
+║  · Estrutura AIDA completa (Hero → CTA Final)                ║
+║  · Botões área clara: azul dominante + ~20% roxo             ║
+║  · Botão área escura: gradiente violeta mantido              ║
+║  · Rosa como accent color em microdetalhes                   ║
+║  · Glassmorphism em cards, Comfortaa, mobile-first           ║
+║  · Gradiente azul-profundo+roxo na seção How-to              ║
+║  · Nav com blur/saturate sofisticado                         ║
+║  · Responsivo desktop + tablet (CSS-only)                    ║
+╠══════════════════════════════════════════════════════════════╣
+║  PRÓXIMOS PASSOS (pendente aprovação):                       ║
+║  · Separar em arquivos: styles.css / animation.js / main.js  ║
+║  · Expansão para desktop (grid 2 colunas)                    ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- SVG Sprite de ícones (carrega 1x, reutilizável) -->
+<svg style="display:none;" class="icons-sprite">
+  <use href="assets/svg/icons-sprite.svg#"/>
+</svg>
+
+<!-- NAV -->
+<nav class="header-nav">
+  <div class="nav-inner">
+    <div class="logo-wrap">
+      <img src="assets/svg/logo.svg" alt="Therasoft" />
+    </div>
+    <a href="#" class="nav-cta">Começar grátis</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob-blue"></div>
+  <div class="blob-rose"></div>
+
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Para psicólogos</span>
+
+    <h1 class="hero-title">
+      Consultório,
+      sem planilhas, sem papel <br> e <em>sem bagunça.</em>
+    </h1>
+
+ 
+  </div>
+
+  <!-- Hero Image -->
+  <div class="hero-placeholder">
+    <img src="assets/images/head.webp" alt="" />
+   <div class="security-badge">
+      <span class="badge-icon">
+        <svg width="12" height="13"><use href="assets/svg/icons-sprite.svg#icon-badge-security"/></svg>
+      </span>
+      Seus prontuários ficam protegidos. Só você acessa.
+    </div>
+
+  </div>
+
+  <div class="hero-inner">
+    <p class="hero-desc">
+      Prontuários, agenda e confirmações via WhatsApp. Tudo em um só lugar, seguro e simples.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#" class="btn-primary">
+        Quero organizar meu consultório
+      </a>
+      <a href="#como-funciona" class="btn-secondary">
+        Ver como funciona
+      </a>
+      <!-- AGORA ELE ESTÁ AQUI DENTRO -->
+    <p class="btn-hint">7 dias grátis, sem cartão de crédito</p>
+    </div>
+
+    <div class="hero-metrics">
+      <div class="metric-card">
+        <svg class="metric-watermark" viewBox="0 0 24 24" fill="none" stroke="#2B7FFF" stroke-width="1.5"><use href="assets/svg/icons-sprite.svg#icon-metric-smiley"/></svg>
+        <div class="metric-val">97%</div>
+        <div class="metric-label">satisfação nos primeiros 30 dias</div>
+      </div>
+      <div class="metric-card">
+        <svg class="metric-watermark" viewBox="0 0 24 24" fill="none" stroke="#2B7FFF" stroke-width="1.5"><use href="assets/svg/icons-sprite.svg#icon-metric-check"/></svg>
+        <div class="metric-val">35%</div>
+        <div class="metric-label">menos faltas com confirmação automática</div>
+      </div>
+      <div class="metric-card">
+        <svg class="metric-watermark" viewBox="0 0 24 24" fill="none" stroke="#2B7FFF" stroke-width="1.5"><use href="assets/svg/icons-sprite.svg#icon-metric-clock"/></svg>
+        <div class="metric-val">2 min</div>
+        <div class="metric-label">para o primeiro agendamento</div>
+      </div>
+      <div class="metric-card">
+        <svg class="metric-watermark" viewBox="0 0 24 24" fill="none" stroke="#2B7FFF" stroke-width="1.5"><use href="assets/svg/icons-sprite.svg#icon-metric-map"/></svg>
+        <div class="metric-val">8+</div>
+        <div class="metric-label">estados com profissionais ativos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider" style="padding-top:0; padding-bottom:0; height:24px; margin-top:0;">
+  <div class="divider-line"></div>
+  <div class="divider-dot"></div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- FEATURES -->
+<section class="section-features" id="funcionalidades">
+  <div class="section-inner">
+
+    <!-- Imagem: lado esquerdo (40%) -->
+    <div class="section-visual section-visual--features">
+      <img src="assets/svg/illustrations/features.svg" alt="Interface com funcionalidades" loading="lazy" style="width:100%; height:auto;" />
+    </div>
+
+    <!-- Conteúdo: lado direito (60%) -->
+    <div class="section-content">
+      <p class="section-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Funcionalidades
+      </p>
+      <h2 class="section-title">Tudo para atender com foco total</h2>
+      <p class="section-desc">Menos tempo administrando, mais tempo para o que importa.</p>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B7FFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="assets/svg/icons-sprite.svg#icon-feat-doc"/></svg>
+        </div>
+        <div class="feature-text">
+          <h3>Prontuários com sigilo real</h3>
+          <p>Seus registros ficam só com você, criptografados antes de sair do seu dispositivo.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B7FFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="assets/svg/icons-sprite.svg#icon-feat-calendar"/></svg>
+        </div>
+        <div class="feature-text">
+          <h3>Agenda inteligente</h3>
+          <p>Sessões recorrentes, remarcações e bloqueios sem complicação. Sua agenda sempre em dia.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B7FFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="assets/svg/icons-sprite.svg#icon-feat-chat"/></svg>
+        </div>
+        <div class="feature-text">
+          <h3>Menos faltas via WhatsApp</h3>
+          <p>Confirmação automática com consentimento do paciente. Até 35% menos ausências.</p>
+        </div>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B7FFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="assets/svg/icons-sprite.svg#icon-feat-chart"/></svg>
+        </div>
+        <div class="feature-text">
+          <h3>Visão geral do consultório</h3>
+          <p>Acompanhe sua agenda e seu faturamento com clareza. Sem planilha manual.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="section-rotina" id="como-funciona">
+  <div class="section-inner" style="position:relative;">
+
+    <!-- Conteúdo: lado esquerdo (60%) -->
+    <div class="section-content">
+      <p class="section-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Como funciona
+      </p>
+      <h2 class="section-title">Comece em minutos</h2>
+      <p class="section-desc">Simples de configurar, rápido de adotar. Sem treinamento complicado.</p>
+
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <h3>Criar sua conta</h3>
+          <p>Cadastro em menos de 2 minutos. Sem cartão de crédito para começar.</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <h3>Configurar sua agenda</h3>
+          <p>Importe pacientes, defina horários e personalize a sua forma de atender.</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <h3>Atenda com foco</h3>
+          <p>A gestão acontece sozinha. Você cuida de quem importa.</p>
+        </div>
+      </div>
+
+      <a href="#" class="btn-cta-white">Começar agora, é grátis</a>
+      <p class="cta-hint-white">7 dias grátis, sem cartão de crédito</p>
+    </div>
+
+    <!-- Imagem: lado direito (40%) -->
+    <div class="section-visual section-visual--rotina">
+      <img src="assets/svg/illustrations/rotina.svg" alt="Fluxo de onboarding" loading="lazy" style="width:100%; height:auto;" />
+    </div>
+
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<div class="section-divider" style="padding-top:0; padding-bottom:0; height:24px; margin-top:0;">
+  <div class="divider-line"></div>
+  <div class="divider-dot"></div>
+  <div class="divider-line"></div>
+</div>
+
+<section class="section-testimonials">
+  <div class="section-inner">
+    <p class="section-eyebrow">
+      <span class="eyebrow-dot"></span>
+      Depoimentos
+    </p>
+    <h2 class="section-title">Psicólogos que já simplificaram</h2>
+    <p class="section-desc">Resultados reais de quem usa no dia a dia.</p>
+
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <div class="testimonial-metric">
+        <span class="testimonial-metric-dot"></span>
+        Economiza 1h por dia
+      </div>
+      <p class="testimonial-text">Antes eu perdia tempo toda semana tentando organizar minha agenda em planilha. Agora abro o Therasoft e está tudo lá: prontuários, horários, confirmações. É ridiculamente simples.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">CF</div>
+        <div>
+          <div class="testimonial-name">Camila Ferreira</div>
+          <div class="testimonial-role">Psicóloga Clínica · TCC · São Paulo, SP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <div class="testimonial-metric">
+        <span class="testimonial-metric-dot"></span>
+        Faltas caíram 40% no 1º mês
+      </div>
+      <p class="testimonial-text">A confirmação automática via WhatsApp foi o que mais me surpreendeu. Os pacientes confirmam na hora. Praticamente não tenho mais ausência sem aviso. Recuperei o valor do plano na primeira semana.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">RM</div>
+        <div>
+          <div class="testimonial-name">Rafael Monteiro</div>
+          <div class="testimonial-role">Psicanalista · Atendimento online · Curitiba, PR</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="testimonial-quote">"</div>
+      <div class="testimonial-metric">
+        <span class="testimonial-metric-dot"></span>
+        Migrou em menos de 1 tarde
+      </div>
+      <p class="testimonial-text">Saí de uma ferramenta anterior sem perder nenhum dado. A equipe me ajudou na migração e em menos de uma tarde já estava atendendo normalmente. A segurança dos prontuários foi o que me convenceu definitivamente.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">PL</div>
+        <div>
+          <div class="testimonial-name">Patrícia Lima</div>
+          <div class="testimonial-role">Neuropsicóloga · Clínica · Belo Horizonte, MG</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGURANÇA -->
+<div class="section-divider" style="padding-top:0; padding-bottom:0; height:24px; margin-top:0;">
+  <div class="divider-line"></div>
+  <div class="divider-dot"></div>
+  <div class="divider-line"></div>
+</div>
+
+<section class="section-security">
+  <div class="section-inner">
+    <p class="section-eyebrow">
+      <span class="eyebrow-dot"></span>
+      Segurança e LGPD
+    </p>
+    <h2 class="section-title">Seus dados são seus. Só você acessa.</h2>
+    <p class="section-desc">Desenvolvido com os maiores padrões de sigilo clínico e em conformidade com o CFP. Seus dados são criptografados antes mesmo de sair do seu dispositivo — nem nós conseguimos acessá-los.</p>
+
+    <div class="security-grid">
+      <div class="security-item">
+        <div class="security-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D446F7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+        </div>
+        <h4>Proteção desde o seu dispositivo</h4>
+        <p>Seus registros são protegidos antes mesmo de sair do seu celular ou computador. Nem nossa equipe acessa.</p>
+      </div>
+      <div class="security-item">
+        <div class="security-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D446F7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h4>Conformidade CFP</h4>
+        <p>Desenvolvido seguindo as resoluções do Conselho Federal de Psicologia.</p>
+      </div>
+      <div class="security-item">
+        <div class="security-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D446F7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <h4>Histórico de acessos</h4>
+        <p>Você sabe quem acessou o quê e quando. Controle total sobre seus registros.</p>
+      </div>
+      <div class="security-item">
+        <div class="security-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D446F7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+          </svg>
+        </div>
+        <h4>Backup automático</h4>
+        <p>Seus dados salvos continuamente. Sem risco de perda por falha de dispositivo.</p>
+      </div>
+    </div>
+
+    <div class="security-transmission">
+
+      <div class="transmission-label">
+        <p class="transmission-title">Sigilo</p>
+        <div class="transmission-pontas" id="pontas-row">
+          <!-- SVG inserido pelo JS após layout calculado -->
+        </div>
+      </div>
+
+      <div class="transmission-visual">
+
+        <!-- Nó esquerdo: dispositivo -->
+        <div class="transmission-node tnode-device">
+          <div class="transmission-node-icon transmission-node-icon--device">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2"/>
+              <circle cx="12" cy="17" r="1.2" fill="#ffffff"/>
+            </svg>
+            <div class="icon-sweep" id="sweep-device"></div>
+          </div>
+          <span class="transmission-node-label">Seu<br>dispositivo</span>
+        </div>
+
+        <!-- Linha esquerda: typewriter texto legível -->
+        <div class="transmission-line transmission-line--left">
+          <div class="led-strip" id="svg-line-left"></div>
+          <span class="line-text-scroll line-text-scroll--plain" id="tw-plain"><span class="tw-cursor"></span></span>
+        </div>
+
+        <!-- Nó central: cadeado -->
+        <div class="transmission-node tnode-lock">
+          <div class="transmission-node-icon transmission-node-icon--lock">
+            <svg class="lock-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A835F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0110 0v4"/>
+              <circle cx="12" cy="16" r="1.2" fill="#A835F0"/>
+            </svg>
+            <div class="lock-scanner"></div>
+            <div class="lock-scanner-glow"></div>
+            <span class="lock-pulse"></span>
+          </div>
+          <span class="transmission-node-label">Criptografado</span>
+        </div>
+
+        <!-- Linha direita: typewriter cifrado -->
+        <div class="transmission-line transmission-line--right">
+          <div class="led-strip" id="svg-line-right"></div>
+          <span class="line-text-scroll line-text-scroll--cipher" id="tw-cipher"><span class="tw-cursor"></span></span>
+        </div>
+
+        <!-- Nó direito: servidor -->
+        <div class="transmission-node tnode-server">
+          <div class="transmission-node-icon transmission-node-icon--server">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4.5" width="20" height="5.5" rx="1.5"/>
+              <rect x="2" y="13" width="20" height="5.5" rx="1.5"/>
+              <circle cx="18" cy="7.25" r="1.2" fill="rgba(255,255,255,0.85)"/>
+              <circle cx="18" cy="15.75" r="1.2" fill="rgba(255,255,255,0.85)"/>
+            </svg>
+            <div class="icon-sweep" id="sweep-server"></div>
+          </div>
+          <span class="transmission-node-label">Nossos<br>servidores</span>
+        </div>
+
+      </div>
+
+
+    </div><!-- /security-transmission -->
+  </div>
+</section>
+
+<!-- PREÇO -->
+<div class="section-divider" style="padding-top:0; padding-bottom:0; height:24px; margin-top:0;">
+  <div class="divider-line"></div>
+  <div class="divider-dot"></div>
+  <div class="divider-line"></div>
+</div>
+
+<section class="section-pricing" id="preco">
+  <div class="section-inner">
+
+    <!-- Conteúdo + preço: lado esquerdo (60%) -->
+    <div class="section-content">
+      <p class="section-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Preço
+      </p>
+      <h2 class="section-title">Simples, sem surpresas</h2>
+      <p class="section-desc">Um plano único com tudo incluso. Sem categorias ou surpresas escondidas.</p>
+
+      <div class="pricing-card">
+        <!-- Bloco superior: info esquerda + preço direita — fundo escuro unificado -->
+        <div class="pricing-layout">
+          <div class="pricing-col-info">
+            <div class="pricing-name">Therasoft Pro</div>
+            <div class="pricing-desc">Tudo que você precisa para atender com foco e segurança.</div>
+          </div>
+          <div class="pricing-col-price">
+            <div class="pricing-price-eyebrow">valor</div>
+            <div class="pricing-price-badge">
+              <div class="pricing-price">
+                <div class="pricing-price-row">
+                  <span class="pricing-currency">R$</span>
+                  <span class="pricing-amount" data-val="59">59</span>
+                </div>
+                <span class="pricing-period">,90 / mês</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features e CTA -->
+        <div class="pricing-bottom">
+          <ul class="pricing-features">
+          <li>
+            <span class="pricing-check">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-check"/></svg>
+            </span>
+            Prontuários eletrônicos ilimitados
+          </li>
+          <li>
+            <span class="pricing-check">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-check"/></svg>
+            </span>
+            Agenda com sessões recorrentes
+          </li>
+          <li>
+            <span class="pricing-check">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-check"/></svg>
+            </span>
+            Confirmações automáticas via WhatsApp
+          </li>
+          <li>
+            <span class="pricing-check">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-check"/></svg>
+            </span>
+            Resumo financeiro e de agenda
+          </li>
+          <li>
+            <span class="pricing-check">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-check"/></svg>
+            </span>
+            Suporte via WhatsApp
+          </li>
+          <li>
+            <span class="pricing-check">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-check"/></svg>
+            </span>
+            + R$ 10/mês por usuário adicional
+          </li>
+        </ul>
+
+        <a href="#" class="btn-primary" style="display:flex; justify-content:center;">
+          Começar 7 dias grátis
+        </a>
+        <p class="pricing-extra">Sem cartão de crédito. Cancele quando quiser.<br><a href="#">Atende em clínica com mais de um profissional?</a></p>
+        </div><!-- /pricing-bottom -->
+      </div>
+    </div>
+
+    <!-- Imagem: lado direito (40%) -->
+    <div class="section-visual section-visual--pricing">
+      <img src="assets/svg/illustrations/pricing.svg" alt="Tranquilidade financeira" loading="lazy" style="width:100%; height:auto;" />
+    </div>
+
+  </div>
+</section>
+
+<!-- FAQ -->
+<div class="section-divider" style="padding-top:0; padding-bottom:0; height:24px; margin-top:0;">
+  <div class="divider-line"></div>
+  <div class="divider-dot"></div>
+  <div class="divider-line"></div>
+</div>
+
+<section class="section-faq" id="faq">
+  <div class="section-inner">
+
+    <!-- Imagem: lado esquerdo (40%) -->
+    <div class="section-visual section-visual--faq">
+      <img src="assets/svg/illustrations/faq.svg" alt="Suporte e respostas" loading="lazy" style="width:100%; height:auto;" />
+    </div>
+
+    <!-- Conteúdo: lado direito (60%) -->
+    <div class="section-content">
+      <p class="section-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Dúvidas frequentes
+      </p>
+      <h2 class="section-title">Respostas rápidas</h2>
+
+      <div class="faq-list" id="faqList">
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-text">Preciso de cartão de crédito para testar?</span>
+            <span class="faq-chevron">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-chevron-down"/></svg>
+            </span>
+          </div>
+          <div class="faq-answer"><p>Não. Os 7 dias de teste são completamente gratuitos, sem necessidade de cartão. Você só fornece dados de pagamento se decidir continuar após o período de avaliação.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-text">Funciona para atendimento online?</span>
+            <span class="faq-chevron">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-chevron-down"/></svg>
+            </span>
+          </div>
+          <div class="faq-answer"><p>Sim. O Therasoft funciona pelo navegador, então você acessa de qualquer celular, tablet ou computador. Agenda e prontuários funcionam tanto para atendimentos presenciais quanto online.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-text">Posso migrar dados de outro sistema?</span>
+            <span class="faq-chevron">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-chevron-down"/></svg>
+            </span>
+          </div>
+          <div class="faq-answer"><p>Sim. Nossa equipe auxilia na transferência dos seus dados de outro sistema para o Therasoft. A maioria das transferências é concluída em menos de uma tarde, sem perda de informações.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-text">Como o Therasoft me ajuda a reduzir faltas?</span>
+            <span class="faq-chevron">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-chevron-down"/></svg>
+            </span>
+          </div>
+          <div class="faq-answer"><p>Com confirmações automáticas via WhatsApp, com consentimento explícito do paciente, conforme o CFP. Em média, profissionais relatam 35% menos ausências no primeiro mês de uso.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-text">Meus dados são realmente privados?</span>
+            <span class="faq-chevron">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-chevron-down"/></svg>
+            </span>
+          </div>
+          <div class="faq-answer"><p>Sim. Seus prontuários são protegidos diretamente no seu dispositivo antes de chegarem aos nossos servidores. Isso significa que nem nossa própria equipe consegue ler seus registros.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-text">Funciona no celular?</span>
+            <span class="faq-chevron">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-chevron-down"/></svg>
+            </span>
+          </div>
+          <div class="faq-answer"><p>Sim. O Therasoft funciona bem em qualquer smartphone. Acesse sua agenda, registre sessões e confirme atendimentos direto do celular, sem precisar instalar nada.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-text">Posso cancelar quando quiser?</span>
+            <span class="faq-chevron">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-chevron-down"/></svg>
+            </span>
+          </div>
+          <div class="faq-answer"><p>Sim, sem fidelidade e sem taxa de cancelamento. Você cancela em um clique, e seus dados ficam disponíveis para exportação por 30 dias após o cancelamento.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span class="faq-question-text">Posso ter recepcionista ou sócia no sistema?</span>
+            <span class="faq-chevron">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><use href="assets/svg/icons-sprite.svg#icon-chevron-down"/></svg>
+            </span>
+          </div>
+          <div class="faq-answer"><p>Sim. Você pode adicionar outras pessoas por R$ 10/mês cada, com acesso separado por perfil. Recepcionistas podem gerenciar a agenda sem ter acesso aos prontuários dos pacientes.</p></div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section-cta-final">
+  <div class="cta-final-inner">
+    <div class="cta-final-eyebrow">
+      <span class="testimonial-metric-dot"></span>
+      Comece hoje
+    </div>
+    <h2 class="cta-final-title">Menos burocracia. Mais presença com seus pacientes.</h2>
+    <p class="cta-final-desc">Agenda, prontuários e confirmações no mesmo lugar. Psicólogos em 8 estados já simplificaram sua rotina clínica com o Therasoft.</p>
+    <a href="#" class="btn-cta-white">Quero organizar meu consultório</a>
+    <p class="cta-final-hint">7 dias grátis. Sem cartão. Cancele quando quiser.</p>
+  </div>
+</section>
+<script src="interactions.js" defer></script>
+<script src="animation.js"    defer></script>
+
+
+<footer class="footer">
+  <div class="footer-top">
+    <nav class="footer-nav">
+      <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#preco">Preço</a>
+      <a href="#faq">FAQ</a>
+      <a href="#">Termos de Uso</a>
+      <a href="#">Política de Privacidade</a>
+    </nav>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-left">
+      <p class="footer-copyright">© 2026 Therasoft. Todos os direitos reservados.</p>
+      <p class="footer-disclaimer">Therasoft é uma plataforma brasileira de gestão para psicólogos. Não possuímos vínculo com plataformas internacionais de mesmo nome.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
